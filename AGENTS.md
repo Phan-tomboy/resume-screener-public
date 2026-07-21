@@ -7,6 +7,8 @@
 - **Language**: TypeScript 5
 - **UI 组件**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
+- **图表**: Recharts (雷达图)
+- **状态管理**: React Context (AppProvider)
 
 ## 目录结构
 
@@ -19,11 +21,31 @@
 │   └── start.sh            # 生产环境启动脚本
 ├── src/
 │   ├── app/                # 页面路由与布局
-│   ├── components/ui/      # Shadcn UI 组件库
+│   │   ├── layout.tsx      # 根布局 (AppProvider + AppLayout)
+│   │   ├── page.tsx        # 工作台首页 (/)
+│   │   ├── globals.css     # 全局样式 (主题色: 深蓝 #1a56db)
+│   │   ├── jobs/           # 岗位管理
+│   │   │   ├── page.tsx    # 岗位列表 (/jobs)
+│   │   │   ├── new/        # 新建岗位 (/jobs/new)
+│   │   │   └── [id]/       # 岗位详情 (/jobs/:id)
+│   │   ├── resumes/        # 简历管理
+│   │   │   ├── page.tsx    # 简历列表 (/resumes)
+│   │   │   ├── upload/     # 简历上传 (/resumes/upload)
+│   │   │   └── [id]/       # 评估结果详情 (/resumes/:id)
+│   │   └── settings/       # 系统设置 (/settings)
+│   ├── components/
+│   │   ├── ui/             # Shadcn UI 组件库
+│   │   └── layout/         # 布局组件
+│   │       ├── sidebar.tsx # 可折叠侧边栏
+│   │       ├── app-layout.tsx # 应用主布局
+│   │       └── page-header.tsx # 页面标题头
 │   ├── hooks/              # 自定义 Hooks
-│   ├── lib/                # 工具库
-│   │   └── utils.ts        # 通用工具函数 (cn)
+│   ├── lib/
+│   │   ├── utils.ts        # 通用工具函数 (cn)
+│   │   ├── mock-data.ts    # 模拟数据 + 类型定义 + 评估逻辑
+│   │   └── app-context.tsx # 全局状态 Context (AppProvider)
 │   └── server.ts           # 自定义服务端入口
+├── DESIGN.md               # 设计规范文档
 ├── next.config.ts          # Next.js 配置
 ├── package.json            # 项目依赖管理
 └── tsconfig.json           # TypeScript 配置
